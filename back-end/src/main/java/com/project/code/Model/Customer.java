@@ -1,6 +1,15 @@
 package com.project.code.Model;
 
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotNull;
+
+import java.util.List;
+
+@Entity
 public class Customer {
 
 // 1. Add 'id' field: 
@@ -11,19 +20,16 @@ public class Customer {
 // 2. Add 'name' field:
 //    - Type: private String
 //    - This field cannot be empty, use the @NotNull annotation to enforce this rule.
-
-    // Example: @NotNull(message = "Name cannot be null")
+// Example: @NotNull(message = "Name cannot be null")
 
 // 3. Add 'email' field:
 //    - Type: private String
 //    - This field cannot be empty, use the @NotNull annotation to enforce this rule.
-
     // Example: @NotNull(message = "Email cannot be null")
 
 // 4. Add 'phone' field:
 //    - Type: private String
 //    - This field cannot be empty, use the @NotNull annotation to enforce this rule.
-
     // Example: @NotNull(message = "Phone cannot be null")
 
 // 5. Add one-to-many relationship with orders:
@@ -45,5 +51,64 @@ public class Customer {
 //    - Use @NotNull for fields that cannot be empty like 'name', 'email', and 'phone'.
 //    - Make sure you add the correct annotations for entity mapping and relationship management like @Entity, @Id, @GeneratedValue, @OneToMany, and @JsonManagedReference.
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Valid
+
+    @NotNull(message = "Name cannot be null")
+    private String name;
+
+    @NotNull(message = "Email cannot be null")
+    @Email
+    private String email;
+
+    @NotNull(message = "Phone cannot be null")
+    private String phone;
+
+    @OneToMany(mappedBy = "customer", fetch = FetchType.EAGER)
+    @JsonManagedReference
+    private List<OrderDetails> orders;
+
+    public Customer() {}
+    public Customer(String name, String email, String phone) {
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+    }
+    public Long getId(){
+        return id;
+    }
+    public void setId(Long id){
+        this.id = id;
+    }
+
+    public String getName(){
+        return name;
+    }
+    public void setName(String name){
+        this.name = name;
+    }
+
+    public String getEmail(){
+        return email;
+    }
+    public void setEmail(String email){
+        this.email = email;
+    }
+
+    public String getPhone(){
+        return phone;
+    }
+    public void setPhone(String phone){
+        this.phone = phone;
+    }
+
+    public List<OrderDetails> getOrders() {
+        return orders;
+    }
+    public void setOrders(List<OrderDetails> orders) {
+        this.orders = orders;
+    }
 }
 
